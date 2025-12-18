@@ -1,0 +1,192 @@
+/* ===========================
+   GLOBAL STYLING
+=========================== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background-color: #d7f0ff; /* soft pastel background */
+    color: #1f2937;
+}
+
+/* ===========================
+   SIDEBAR (COMPACT & RAPAT)
+=========================== */
+.sidebar {
+    width: 240px;
+    background-color: #05668d; /* biru gelap login */
+    color: #fff;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Sidebar Links */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 0.8rem;
+    border-radius: 6px;
+    color: #b5e5f8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.sidebar-link i { margin-right: 8px; }
+
+/* Hover & Active */
+.sidebar-link:hover {
+    background: linear-gradient(135deg, #0096c7, #00b4d8, #48cae4);
+    color: #fff;
+}
+.sidebar-link.active { background-color: #0582ca; color: #fff; }
+
+/* Submenu */
+.sidebar-submenu { display: none; flex-direction: column; padding-left: 12px; margin: 0; }
+.sidebar-submenu a {
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    color: #b5e5f8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.sidebar-submenu a:hover {
+    background: linear-gradient(135deg, #0096c7, #00b4d8, #48cae4);
+}
+
+/* Toggle submenu */
+input#toggle-datamaster:checked ~ .sidebar-submenu,
+input#toggle-transaksi:checked ~ .sidebar-submenu { display: flex; }
+
+/* Toggle icon rotation */
+.toggle-icon { margin-left: auto; transition: transform 0.3s; }
+input#toggle-datamaster:checked + label .toggle-icon,
+input#toggle-transaksi:checked + label .toggle-icon { transform: rotate(180deg); }
+
+/* Logout Button */
+.logout-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ef5350, #e53935); /* merah pastel ke merah gelap */
+    border: none;
+    padding: 0.7rem;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #c62828, #b71c1c); /* merah lebih gelap saat hover */
+    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+}
+    
+
+/* ===========================
+   MAIN CONTENT
+=========================== */
+.main { flex: 1; padding: 2rem 2rem; overflow-y: auto; }
+
+/* Dashboard Header */
+.dashboard-header {
+    background: linear-gradient(90deg, #0096c7, #00b4d8, #48cae4);
+    color: #fff;
+    padding: 1.8rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,118,210,0.2);
+    text-align: center;
+}
+.dashboard-header h1 { font-size: 1.9rem; margin-bottom: 0.5rem; }
+.dashboard-header p { font-size: 1rem; opacity: 0.9; }
+
+/* ===========================
+   STATISTIC CARDS
+=========================== */
+.stat-section {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+.stat-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-decoration: none;
+    color: #1a1a1a;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+.stat-card .icon { font-size: 2rem; margin-right: 1rem; }
+
+/* Card Accent Colors */
+.card-role .icon { color: #0096c7; }
+.card-user .icon { color: #00b4d8; }
+.card-satuan .icon { color: #48cae4; }
+.card-barang .icon { color: #6fcf97; }      /* hijau pastel */
+.card-vendor .icon { color: #ffd166; }      /* kuning pastel */
+.card-margin .icon { color: #ef476f; }      /* merah pastel */
+.card-pengadaan .icon { color: #b39ddb; }   /* ungu pastel */
+.card-penerimaan .icon { color: #ffa07a; }  /* orange pastel */
+.card-penjualan .icon { color: #00ffff; }   /* cyan terang */
+.card-stok .icon { color: #48cae4; }
+
+.stat-card .info h3 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.stat-card .info p { margin: 0; font-size: 1.3rem; font-weight: 700; }
+
+/* ===========================
+   ACTIVITY SECTION
+=========================== */
+.activity-section { margin-top: 3rem; }
+.activity-section h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem; color: #0096c7; }
+.activity-box { background-color: #fff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); padding: 1.5rem; }
+.list-group {
+    list-style: none;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    padding: 0;
+    margin: 0;
+}
+.list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid #e3e8f0;
+}
+.list-group-item:last-child { border-bottom: none; }
+.list-group-item span { color: #374151; }
+.list-group-item small { color: #64748b; }
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 900px) { .sidebar { width: 200px; } }
+@media (max-width: 600px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 1rem; }
+    .sidebar h2 { display: none; }
+    .stat-section { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+}
